@@ -1,1 +1,109 @@
 /* You can add global styles to this file, and also import other style files */
+/* Force Animated Gradient Background */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(-45deg, #1a1c2c, #2a2d44, #3a3f66, #1f2238) !important;
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite !important;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #ffffff;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Centered Glass Form Container */
+.shadow.w-50.p-5.position-absolute.top-50.start-50.translate-middle {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  padding: 40px;
+  width: 400px;
+  color: #ffffff;
+}
+
+/* Headings */
+h4, h2, h3 {
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Input Fields */
+.form-control {
+  background: transparent;
+  border: 1px solid rgba(59, 130, 246, 0.5); /* Thin blue border */
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 12px;
+  font-size: 14px;
+  transition: all 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Neon Glow Effect on Focus */
+.form-control:focus {
+  border: 1px solid rgba(59, 130, 246, 0.9);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.7), 0 0 25px rgba(59, 130, 246, 0.3);
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #6ec1e4, #4facfe); /* Light blue gradient */
+  border: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #4fa8e2, #3898f9); /* Slightly darker on hover */
+  box-shadow: 0 0 12px rgba(79, 168, 226, 0.6);
+}
+
+
+/* Table Styling */
+.table {
+  margin: 40px auto;
+  width: 90%;
+  border-radius: 15px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+}
+
+.table th, .table td {
+  text-align: center;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.table thead {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Modal */
+.modal-content {
+  background: rgba(30, 30, 50, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}

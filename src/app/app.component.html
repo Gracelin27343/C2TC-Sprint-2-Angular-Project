@@ -1,99 +1,170 @@
 <div class="">
   <div style="height:100vh;">
     <div class="">
-      <div class="shadow w-20 p-5 position-absolute top-50 start-50 translate-middle">
-        <form #registerForm="ngForm" (ngSubmit)="register(registerForm)">
-          <h4 class="display-6 text-center py-2">Shop Owner Database</h4>
-          
-          <div class="">
-            <label for="ownername">Name</label>
-            <div class="">
-              <input id="ownername" required #ownername="ngModel" ngModel name="ownername" type="text"
-                class="form-control" placeholder="Enter your name">
-              <div *ngIf="ownername.invalid && ownername.touched">
-                <small class="text-danger" *ngIf="ownername.errors?.['required']">Required</small>
-              </div>
+      <div class="shadow w-50 p-5 position-absolute top-50 start-50 translate-middle">
+        <!-- Student Registration Form -->
+        <form #registerForm="ngForm" (ngSubmit)="addStudent(registerForm)">
+          <h4 class="display-6 text-center py-2">Student Database</h4>
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label for="name">Name</label>
+            <input id="name" type="text" class="form-control" placeholder="Enter student name"
+              required ngModel name="name" #name="ngModel">
+            <div *ngIf="name.invalid && name.touched">
+              <small class="text-danger">Required</small>
             </div>
-          </div><br>
-          
-          <div class="">
-            <label for="address">Address</label>
-            <div class="">
-              <input id="address" required #address="ngModel" ngModel name="address" type="text"
-                class="form-control" placeholder="Enter your address">
-              <div *ngIf="address.invalid && address.touched">
-                <small class="text-danger" *ngIf="address.errors?.['required']">Required</small>
-              </div>
+          </div>
+
+          <!-- Department -->
+          <div class="mb-3">
+            <label for="department">Department</label>
+            <input id="department" type="text" class="form-control" placeholder="Enter department"
+              required ngModel name="department" #department="ngModel">
+            <div *ngIf="department.invalid && department.touched">
+              <small class="text-danger">Required</small>
             </div>
-          </div><br>
-  
-          <div class="form-group text-center">
-            <input class="btn btn-primary" type="submit" value="Submit">
+          </div>
+
+          <!-- Register Number -->
+          <div class="mb-3">
+            <label for="registernumber">Register Number</label>
+            <input id="registernumber" type="number" class="form-control" placeholder="Enter register number"
+              required ngModel name="registernumber" #registernumber="ngModel">
+            <div *ngIf="registernumber.invalid && registernumber.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div>
+
+          <!-- Contact Number -->
+          <div class="mb-3">
+            <label for="contactnumber">Contact Number</label>
+            <input id="contactnumber" type="number" class="form-control" placeholder="Enter contact number"
+              required ngModel name="contactnumber" #contactnumber="ngModel">
+            <div *ngIf="contactnumber.invalid && contactnumber.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div>
+
+          <!-- Arrear -->
+          <div class="mb-3">
+            <label for="arrear">Arrears</label>
+            <input id="arrear" type="number" class="form-control" placeholder="Enter arrears"
+              required ngModel name="arrear" #arrear="ngModel">
+            <div *ngIf="arrear.invalid && arrear.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div>
+
+          <!-- Fees -->
+          <div class="mb-3">
+            <label for="fees">Fees</label>
+            <input id="fees" type="number" class="form-control" placeholder="Enter fees amount"
+              required ngModel name="fees" #fees="ngModel">
+            <div *ngIf="fees.invalid && fees.touched">
+              <small class="text-danger">Required</small>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <button class="btn btn-primary" type="submit">Submit</button>
           </div>
         </form>
       </div>
     </div>
   </div><br>
 
+  <!-- Student Table -->
   <div class="mt-5">
     <table class="table table-bordered">
       <thead>
         <tr>
           <th>ID</th>
           <th>Name</th>
-          <th>Address</th>
+          <th>Department</th>
+          <th>Register No</th>
+          <th>Contact No</th>
+          <th>Arrears</th>
+          <th>Fees</th>
           <th>Edit</th>
           <th>Delete</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let owner of ownerDetails">
-          <td>{{owner.ownerid}}</td>
-          <td>{{owner.ownername}}</td>
-          <td>{{owner.address}}</td>
-          <td><button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="edit(owner)">Edit</button></td>
-          <td><button type="button" class="btn btn-danger" (click)="deleteOwner(owner)">Delete</button></td>
+        <tr *ngFor="let student of studentDetails">
+          <td>{{student.id}}</td>
+          <td>{{student.name}}</td>
+          <td>{{student.department}}</td>
+          <td>{{student.registernumber}}</td>
+          <td>{{student.contactnumber}}</td>
+          <td>{{student.arrear}}</td>
+          <td>{{student.fees}}</td>
+          <td>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#updateModal"
+              (click)="editStudent(student)">Edit</button>
+          </td>
+          <td>
+            <button type="button" class="btn btn-danger" (click)="deleteStudent(student)">Delete</button>
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- Modal -->
-  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <!-- Update Modal -->
+  <div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">Update Owner</h1>
+          <h1 class="modal-title fs-5" id="updateModalLabel">Update Student</h1>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <form #updateForm="ngForm" (ngSubmit)="updateOwner()">
-            <h4 class="display-6 text-center py-2">Update Shop Owner</h4>
-            
-            <div class="">
-              <label for="ownername">Name</label>
-              <div class="">
-                <input id="ownername" required #ownername="ngModel" [(ngModel)]="ownerToUpdate.ownername" name="ownername" type="text"
-                  class="form-control" placeholder="Enter your name">
-                <div *ngIf="ownername.invalid && ownername.touched">
-                  <small class="text-danger" *ngIf="ownername.errors?.['required']">Required</small>
-                </div>
-              </div>
-            </div><br>
-            
-            <div class="">
-              <label for="address">Address</label>
-              <div class="">
-                <input id="address" required #address="ngModel" [(ngModel)]="ownerToUpdate.address" name="address" type="text"
-                  class="form-control" placeholder="Enter your address">
-                <div *ngIf="address.invalid && address.touched">
-                  <small class="text-danger" *ngIf="address.errors?.['required']">Required</small>
-                </div>
-              </div>
-            </div><br>
-       
-            <div class="form-group text-center">
-              <input class="btn btn-primary" type="submit" value="Update">
+          <form (ngSubmit)="updateStudent()">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="updateName">Name</label>
+              <input id="updateName" type="text" class="form-control" placeholder="Enter student name"
+                [(ngModel)]="studentToUpdate.name" name="name" required>
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+              <label for="updateDepartment">Department</label>
+              <input id="updateDepartment" type="text" class="form-control" placeholder="Enter department"
+                [(ngModel)]="studentToUpdate.department" name="department" required>
+            </div>
+
+            <!-- Register Number -->
+            <div class="mb-3">
+              <label for="updateRegister">Register Number</label>
+              <input id="updateRegister" type="number" class="form-control" placeholder="Enter register number"
+                [(ngModel)]="studentToUpdate.registernumber" name="registernumber" required>
+            </div>
+
+            <!-- Contact Number -->
+            <div class="mb-3">
+              <label for="updateContact">Contact Number</label>
+              <input id="updateContact" type="number" class="form-control" placeholder="Enter contact number"
+                [(ngModel)]="studentToUpdate.contactnumber" name="contactnumber" required>
+            </div>
+
+            <!-- Arrears -->
+            <div class="mb-3">
+              <label for="updateArrear">Arrears</label>
+              <input id="updateArrear" type="number" class="form-control" placeholder="Enter arrears"
+                [(ngModel)]="studentToUpdate.arrear" name="arrear" required>
+            </div>
+
+            <!-- Fees -->
+            <div class="mb-3">
+              <label for="updateFees">Fees</label>
+              <input id="updateFees" type="number" class="form-control" placeholder="Enter fees amount"
+                [(ngModel)]="studentToUpdate.fees" name="fees" required>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary">Update</button>
             </div>
           </form>
         </div>
